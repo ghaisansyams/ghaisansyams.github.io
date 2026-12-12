@@ -1,0 +1,1 @@
+{"name":"portfolio-clean","private":true,"type":"module","scripts":{"dev":"vite --host 0.0.0.0 --port 5174","build":"vite build","preview":"vite preview --host 0.0.0.0 --port 5174"},"devDependencies":{"vite":"^5.4.11"},"dependencies":{"three":"^0.169.0"}}
