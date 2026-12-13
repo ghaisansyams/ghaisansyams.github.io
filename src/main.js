@@ -1,9 +1,13 @@
 import './style.css'
-import { projects, stats, jobs, awards, skills } from './data.js'
-import { games } from './games.js'
+import { projects, rnd, jobs, orgs, awards, skills, coreSkills, games } from './ldata.js'
+import { tr, applyStatic, mountSwitch } from './i18n.js'
+// the AI chat is switched off while the site is hosted on GitHub Pages (no server for /api/chat)
+// import './chat.js'
 import { esc, slug, reduce, arrow, frame as frameHTML, status, links, watchVideos, clientBlock } from './shared.js'
 
 const $ = (s, r = document) => r.querySelector(s)
+applyStatic()
+mountSwitch()
 
 // clean 3D carousel in the hero, loaded after first paint
 // skipped entirely on phones and small tablets: no download, no WebGL
@@ -12,17 +16,40 @@ let mounted = false
 const mount3D = () => {
   if (mounted || !wide.matches) return
   mounted = true
-  import('./hero3d.js').then(m => m.mountHero3D(document.getElementById('hero3d'), projects.map(p => p.img)))
+  import('./hero3d.js').then(m => m.mountHero3D(document.getElementById('hero3d')))
 }
 mount3D()
 wide.addEventListener('change', mount3D)
 
 // marquee of client names
-const logos = projects.map(p => `<img src="${p.logo}" alt="${esc(p.client)}" class="lg-${p.logo.split('/').pop().split('.')[0]}" />`).join('')
+// the Ministry of Transportation was the first paid client (MITA), so it leads the row and opens the MITA page
+const kemenhub = `<a href="/mita.html" class="mq-link" title="MITA, Microbit Accident Avoider" aria-label="MITA, Microbit Accident Avoider"><img src="/logos/kemenhub.svg" alt="${esc(tr('Ministry of Transportation, Republic of Indonesia'))}" class="lg-kemenhub" /></a>`
+const logos = kemenhub + projects.map(p => `<a href="/work.html#${slug(p.name)}" class="mq-link" title="${esc(p.name)}" aria-label="${esc(p.name)}"><img src="${p.logo}" alt="${esc(p.client)}" class="lg-${p.logo.split('/').pop().split('.')[0]}" /></a>`).join('')
 $('#marquee').innerHTML = logos + logos + logos + logos
 
 // stats
-$('#stats').innerHTML = stats.map(s => `<div class="stat reveal"><b data-n="${s.n}">0</b><span>${esc(s.label)}</span></div>`).join('')
+// every number is counted from the data, so adding a project or an R&D item updates it
+{
+  const clients = projects.length + rnd.length
+  const live = projects.filter(p => p.status === tr('Live')).length
+  const schools = projects.filter(p => p.type === tr('School'))
+  const tile = (n, label, sub, cls = '', href = '') => `<${href ? `a href="${href}"` : 'div'} class="stat reveal ${cls}"><b data-n="${n}">0</b><div><p class="stat-l">${esc(label)}</p><p class="stat-s">${sub}</p></div></${href ? 'a' : 'div'}>`
+  let k = 0
+  const seg = (n, cls) => Array.from({ length: n }, () => `<i class="${cls}" style="--d:${300 + k++ * 70}"></i>`).join('')
+  $('#stats').innerHTML = `
+  <div class="stat stat-main reveal">
+    <b data-n="${clients}">0</b>
+    <div>
+      <p class="stat-l">${tr('Clients served')}</p>
+      <div class="stat-bar" aria-hidden="true">${seg(projects.length, 'sw')}${seg(rnd.length, 'rd')}</div>
+      <p class="stat-s"><span class="lg"><span class="k sw"></span>${tr('{n} software builds', { n: projects.length })}</span><span class="lg"><span class="k rd"></span>${tr('{n} R&D prototype', { n: rnd.length })}</span></p>
+    </div>
+  </div>
+  ${tile(live, tr('Live in production'), tr('Running for real users today'))}
+  ${tile(rnd.length, tr('R&D prototype'), esc(rnd.map(r => r.name.split(',')[0]).join(', ')) + ` · ${esc(tr('Ministry of Transportation RI'))}`, 'stat-rd', rnd[0]?.link)}
+  ${tile(schools.length, tr('School platforms'), esc(schools.map(p => p.client).join(tr(' and '))))}
+  ${tile(games.length, tr('3D games on the side'), tr('Built with Three.js and WebGL'))}`
+}
 
 // projects: four random picks per visit, then a card that leads to the full list
 const FEATURED = 4
@@ -41,18 +68,18 @@ $('#projects').innerHTML = featured.map((p, i) => `
       <p class="txt">${esc(p.text)}</p>
       ${clientBlock(p)}
       <div class="stackrow">${p.stack.map(s => `<span>${esc(s)}</span>`).join('')}</div>
-      <div class="links">${links(p)}<a class="more" href="/work.html#${slug(p.name)}">Details ${arrow}</a></div>
+      <div class="links">${links(p)}<a class="more" href="/work.html#${slug(p.name)}">${tr('Details')} ${arrow}</a></div>
     </div>
     ${frameHTML(p)}
   </div>
 </article>`).join('') + `
 <aside class="proj see-all">
   <div>
-    <p class="eyebrow">Showing ${FEATURED} of ${projects.length} projects</p>
-    <h3>Want to see <em>the rest?</em></h3>
-    <p class="txt">Every client project in one place, with filters and the full story behind each build.</p>
+    <p class="eyebrow">${tr('Showing {a} of {b} projects', { a: FEATURED, b: projects.length })}</p>
+    <h3>${tr('Want to see')} <em>${tr('the rest?')}</em></h3>
+    <p class="txt">${tr('Every client project in one place, with filters and the full story behind each build.')}</p>
     <div class="see-logos">${projects.filter(p => !featured.includes(p)).map(p => `<span><img src="${p.logo}" alt="${esc(p.client)}" /></span>`).join('')}</div>
-    <a class="btn solid" href="/work.html">View all projects ${arrow}</a>
+    <a class="btn solid" href="/work.html">${tr('View all projects')} ${arrow}</a>
   </div>
 </aside>`
 
@@ -94,31 +121,75 @@ addEventListener('pointerup', () => {
 })
 rail.addEventListener('dragstart', e => e.preventDefault())
 
-// skills
+// skills: a short core stack as highlighted tiles, the rest as plain chips
+$('#coreGrid').innerHTML = coreSkills.map((c, i) => `
+<article class="core-card reveal" style="--i:${i}">
+  <span class="shine" aria-hidden="true"></span>
+  <p class="k"><span>${esc(c.tag)}</span><span>${String(i + 1).padStart(2, '0')}</span></p>
+  <div><h4>${esc(c.name)}</h4><p>${esc(c.note)}</p></div>
+</article>`).join('')
+document.querySelectorAll('.core-card').forEach(el => el.addEventListener('pointermove', e => {
+  const r = el.getBoundingClientRect()
+  el.style.setProperty('--mx', `${e.clientX - r.left}px`)
+  el.style.setProperty('--my', `${e.clientY - r.top}px`)
+}))
 $('#skillGrid').innerHTML = skills.map(g => `
-<div class="skill reveal"><h3>${esc(g.group)}</h3><ul>${[...(g.top || []), ...g.items.filter(x => !(g.top || []).includes(x))].map((x, i) => `<li style="--d:${i * 45}ms" class="${(g.top || []).includes(x) ? 'hot' : ''}"${(g.top || []).includes(x) ? ' title="Used often in my client projects"' : ''}>${esc(x)}</li>`).join('')}</ul></div>`).join('')
+<div class="skill reveal"><h3>${esc(g.group)}</h3><ul>${g.items.map((x, i) => `<li style="--d:${i * 45}ms">${esc(x)}</li>`).join('')}</ul></div>`).join('')
+
+// organizations
+$('#orgs').innerHTML = orgs.map(o => `
+<article class="org reveal">
+  <div class="org-top"><h4>${esc(o.org)}</h4><span class="org-span">${esc(o.span)}</span></div>
+  <p class="place">${esc(o.place)}</p>
+  <ul>${o.roles.map(r => `<li><strong>${esc(r.title)}</strong><span>${esc(r.meta)}</span>${r.text ? `<p>${esc(r.text)}</p>` : ''}${r.points ? `<ul class="role-pts">${r.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${r.more ? `<a class="more-link" href="${r.more.href}" target="_blank" rel="noopener">${esc(r.more.label)} ${arrow}</a>` : ''}</li>`).join('')}</ul>
+</article>`).join('')
+
+// MITA hook: spotlight and robot tilt follow the cursor
+{
+  const hook = $('.mita-hook'), robot = hook?.querySelector('.mh-robot')
+  if (hook && !reduce && matchMedia('(hover:hover)').matches) {
+    hook.addEventListener('pointermove', e => {
+      const r = hook.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height
+      hook.style.setProperty('--mx', x * 100 + '%'); hook.style.setProperty('--my', y * 100 + '%')
+      robot.style.setProperty('--ry', (y - 0.5) * 14 + 'px'); robot.style.setProperty('--rr', (x - 0.5) * 4 + 'deg')
+    })
+    hook.addEventListener('pointerleave', () => { robot.style.removeProperty('--ry'); robot.style.removeProperty('--rr') })
+  }
+}
 
 // timeline
 $('#timeline').insertAdjacentHTML('beforeend', jobs.map(j => `
 <div class="job reveal">
   <div><h3>${esc(j.org)}</h3><p class="place">${esc(j.place)}</p></div>
-  <div>${j.roles.map(r => `<div class="role"><h4>${esc(r.title)}${r.now ? '<span class="now">Current</span>' : ''}</h4><p class="m">${esc(r.meta)}</p>${r.text ? `<p>${esc(r.text)}</p>` : ''}</div>`).join('')}</div>
+  <div>${j.roles.map(r => `<div class="role"><h4>${esc(r.title)}${r.now ? `<span class="now">${tr('Current')}</span>` : ''}</h4><p class="m">${esc(r.meta)}</p>${r.text ? `<p>${esc(r.text)}</p>` : ''}${r.points ? `<ul class="role-pts">${r.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${r.more ? `<a class="more-link" href="${r.more.href}" target="_blank" rel="noopener">${esc(r.more.label)} ${arrow}</a>` : ''}${r.link ? `<a class="case-link" href="${r.link}">${tr('Read the MITA case study')} ${arrow}</a>` : ''}</div>`).join('')}</div>
 </div>`).join(''))
 
 // awards
-$('#awards').innerHTML = awards.map(a => `
-<li class="reveal"><span class="rank ${a.tag ? 'win' : ''}">${esc(a.rank)}</span><div><h3>${esc(a.title)}</h3><p>${esc(a.org)}</p></div><span class="d">${esc(a.date)}</span></li>`).join('')
+const awardGroups = [
+  { id: 'biz', title: tr('Business plan and case competitions') },
+  { id: 'rnd', title: tr('Scientific papers and R&D') },
+]
+$('#awards').innerHTML = awardGroups.map(g => {
+  const list = awards.filter(a => a.cat === g.id)
+  return `
+<div class="award-group">
+  <h3 class="award-cat reveal">${esc(g.title)}<span>${list.length}</span></h3>
+  <ul class="awards">${list.map(a => `
+    <li class="reveal"><span class="rank ${a.gold ? 'gold' : a.tag ? 'win' : ''}">${esc(a.rank)}</span><div><h3>${esc(a.title)}</h3><p>${esc(a.org)}<span class="lvl lvl-${a.level.toLowerCase()}">${esc(a.level)}</span></p></div><span class="d">${esc(a.date)}</span></li>`).join('')}
+  </ul>
+</div>`
+}).join('')
 
 // games
 $('#gamesTrack').innerHTML = games.map(g => `
 <a class="gcard" href="${g.url}" target="_blank" rel="noopener" style="--c:${g.color}">
-  <div class="ph">${g.videos ? `<video data-src="${g.videos[0]}" data-list="${g.videos.join(',')}" poster="${g.img}" muted playsinline preload="none" ${g.videos.length > 1 ? '' : 'loop'} aria-label="${esc(g.name)} gameplay"></video><span class="vtag">Gameplay</span>` : `<img src="${g.img}" alt="${esc(g.name)}" loading="lazy" />`}</div>
-  <div class="b"><h3>${esc(g.name)}<span></span></h3><p>${esc(g.text)}</p><span class="play">Play now</span></div>
+  <div class="ph">${g.videos ? `<video data-src="${g.videos[0]}" data-list="${g.videos.join(',')}" poster="${g.img}" muted playsinline preload="none" ${g.videos.length > 1 ? '' : 'loop'} aria-label="${esc(g.name)} gameplay"></video><span class="vtag">${tr('Gameplay')}</span>` : `<img src="${g.img}" alt="${esc(g.name)}" loading="lazy" />`}</div>
+  <div class="b"><h3>${esc(g.name)}<span></span></h3><p>${esc(g.text)}</p><span class="play">${tr('Play now')}</span></div>
 </a>`).join('')
 
 // reveal on view
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .15, rootMargin: '0px 0px -6% 0px' })
-document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (el.closest('.stats') ? (i % 4) * 90 : el.classList.contains('skill') ? (i % 3) * 90 : 0) + 'ms'; io.observe(el) })
+document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (el.closest('.stats') ? (i % 5) * 70 : el.classList.contains('skill') ? (i % 3) * 90 : el.classList.contains('core-card') ? (i % 4) * 80 : 0) + 'ms'; io.observe(el) })
 document.querySelectorAll('.job').forEach(el => io.observe(el))
 
 watchVideos()

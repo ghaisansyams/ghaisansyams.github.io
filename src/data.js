@@ -11,7 +11,6 @@ export const projects = [
     text: 'Redesigned and rebuilt the website of Holomoc from scratch. Holomoc is an immersive AI integrator in Jakarta that delivers projection mapping, interactive displays, 3D and AI solutions. The site now has a searchable product catalog, a CMS for every page, and bilingual content in English and Indonesian.',
     points: ['27 product catalog with categories', 'Page and microsite blocks editable in the CMS', 'English and Indonesian content'],
     stack: ['Laravel 12', 'Blade', 'Bootstrap', 'Custom CMS'],
-    repo: 'https://github.com/ghaisansyams/holomoc.com',
   },
   {
     name: 'MAHA Islamic School',
@@ -22,10 +21,10 @@ export const projects = [
     status: 'In progress',
     img: '/work/maha.jpg',
     logo: '/logos/maha.png',
+    video: '/videos/maha-school.mp4',
     text: 'Designed and built the website of MAHA Islamic School from scratch. MAHA is an early childhood Islamic school (playgroup and kindergarten) in Bintaro, South Tangerang. It combines a warm public site with an admin CMS, online admissions and an automatic Instagram feed.',
     points: ['Online admissions (PPDB) with admin review', 'Admin CMS for every section', 'Instagram feed on the homepage'],
     stack: ['Laravel 13', 'Inertia', 'React', 'PostgreSQL'],
-    repo: null,
   },
   {
     name: 'Rahmadhatul Aisy Tahfidz School',
@@ -39,7 +38,6 @@ export const projects = [
     text: 'Official website for Yayasan Rahmadhatul Aisy, a Tahfidz school foundation running kindergarten, elementary and junior high units. I built the full stack: public pages for each unit, an online admissions flow and an admin panel to manage applicants.',
     points: ['One public section per school unit', 'Online admissions (PPDB) for three levels', 'Admin panel for applicants and content'],
     stack: ['Laravel 13', 'Inertia', 'React', 'PostgreSQL'],
-    repo: null,
   },
   {
     name: 'Hololabs',
@@ -54,7 +52,6 @@ export const projects = [
     points: ['13 seats per show, two shows a day', 'Full sessions auto route to the next free show', 'Manual transfer confirmation and admin panel'],
     stack: ['Next.js 15', 'React 19', 'PostgreSQL', 'Drizzle', 'Three.js'],
     live: 'https://hololabs.id',
-    repo: 'https://github.com/ghaisansyams/hololabs.id',
   },
   {
     name: 'Kelas Bermain',
@@ -69,7 +66,6 @@ export const projects = [
     points: ['Registration, payment proof and check in', 'Certificate verification for parents', 'Internal ERP: events, children, vouchers, affiliates'],
     stack: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL'],
     live: 'https://kelasbermain.id',
-    repo: 'https://github.com/ghaisansyams/kelas-bermain',
   },
   {
     name: 'Krista Food Games',
@@ -85,7 +81,6 @@ export const projects = [
     points: ['Stop at 10.00 and Memory Match games', 'Phone number registration with auto fill', 'Built for a touchscreen kiosk, in three languages'],
     stack: ['Laravel 13', 'Inertia', 'React', 'Three.js', 'PostgreSQL'],
     live: 'https://kristafoodgamesv5.vercel.app',
-    repo: null,
   },
   {
     name: 'Spero.id',
@@ -96,43 +91,57 @@ export const projects = [
     status: 'Live',
     img: '/work/spero.jpg',
     logo: '/logos/spero.png',
+    video: '/videos/compro-spero.mp4',
     text: 'The company profile website of PT Spero Mahakarya Nusantara, an IT consultancy covering software, IoT, 3D and interactive experiences. Every word, section and colour can be changed from the CMS, in English and Indonesian, with draft, preview and publish.',
     points: ['19 section types, editable and reorderable', 'Version history with restore', 'Instagram posts synced into the Update page'],
     stack: ['Laravel 12', 'Filament 5', 'MySQL'],
     live: 'https://spero.id',
-    repo: null,
+  },
+  {
+    name: 'Skillage Laundry',
+    type: 'Business system',
+    sub: 'Laundry billing and finance system for a pesantren',
+    client: 'SMK Skill Village Islamic School',
+    period: 'Jul 2026 to Sep 2026',
+    status: 'Live',
+    img: '/work/skillage.jpg',
+    logo: '/logos/skillage.png',
+    text: 'Internal system that runs the laundry service of Skill Village Islamic School. It records student and teacher laundry, generates monthly bills, and tracks payments, expenses and profit and loss. It is still used by the admin team every day.',
+    points: ['Student and teacher master data', 'Laundry transactions with status tracking and monthly billing', 'Expenses, cashbook and profit and loss with Excel export'],
+    stack: ['Laravel 13', 'Blade', 'Tailwind CSS', 'Alpine.js'],
   },
 ]
 
-export const stats = [
-  { n: 7, label: 'Real client projects' },
-  { n: 4, label: 'Live in production' },
-  { n: 2, label: 'School platforms' },
-  { n: 13, label: '3D games on the side' },
+// research and development work for clients that is not a software build; each one counts as a client in the stats
+export const rnd = [
+  { name: 'MITA, Microbit Accident Avoider', client: 'Ministry of Transportation, Republic of Indonesia', link: '/mita.html', year: 2024 },
 ]
 
 export const jobs = [
   {
     org: 'PT Spero Mahakarya Nusantara', place: '8 months',
     roles: [
-      { title: 'Full Stack Web Developer', meta: 'Contract · Sep 2026 to now', now: true },
-      { title: 'Web Developer', meta: 'Internship · May 2026 to Aug 2026' },
+      {
+        title: 'Full Stack Web Developer', meta: 'Contract · Sep 2026 to now', now: true,
+        text: 'Building client products from scratch, from database design and admin CMS to production deployment.',
+        points: ['8 client projects handled: company sites, booking and ticketing, booth games, schools and a business system', '5 live in production: Hololabs, Kelas Bermain, Krista Food Games, Spero.id and Skillage Laundry', '3 in progress: Holomoc, MAHA Islamic School and Rahmadhatul Aisy Tahfidz School', 'Core stack: Laravel, Next.js, React, TypeScript and PostgreSQL'],
+      },
+      {
+        title: 'Web Developer', meta: 'Internship · May 2026 to Aug 2026',
+        text: 'Started on 18 May 2026 with web foundations, then moved into full stack and 3D work. 42 GitHub repositories outside the client projects show that path.',
+        points: ['Completed 17 of 17 Laravel 11 lessons and built 6 learning projects with HTML, CSS, Tailwind, JavaScript and Laravel, 4 of them published live', 'Contributed to the internal Spero ERP: job types and review materials on Kanban cards, and moving cards without a page reload', '10 product apps, including KerjaanKita for project management, EventFlow ERP, Skill Village Wallet and Lexiband, built on 148 vocabulary entries', 'Manajemen Pesantren, a school ERP with 14 modules, 226 data models and 1,876 automated tests', '24 repositories of 3D games and interactive experiences with Three.js and WebGL, including Arkade Semesta with 8 games in one hub'],
+        more: { href: 'https://ghaisansyams.vercel.app', label: 'See these builds' },
+      },
     ],
-  },
-  {
-    org: 'Forum OSIS Jawa Barat', place: 'West Java, 2 years',
-    roles: [
-      { title: 'Brand Ambassador', meta: 'Oct 2023 to Jan 2025' },
-      { title: 'Vice Treasurer', meta: 'Feb 2023 to Sep 2023' },
-    ],
-  },
-  {
-    org: 'Youth Ranger Indonesia', place: '1 year 1 month',
-    roles: [{ title: 'Vice Treasurer', meta: 'Dec 2023 to Dec 2024', text: 'Deputy Treasurer of the Jakarta and Banten district, overseeing the finances of 2 regions.' }],
   },
   {
     org: 'Ministry of Transportation, Republic of Indonesia', place: 'Indonesia, 5 months',
-    roles: [{ title: 'Students as Pioneers of Road Traffic and Transportation Safety 2024', meta: 'May 2024 to Sep 2024', text: 'Pioneered a smart vehicle prototype called MITA, aimed at saving the 150,906 people involved in traffic accidents in Indonesia in 2024.' }],
+    roles: [{
+      title: 'Students as Pioneers of Road Traffic and Transportation Safety 2024', meta: 'May 2024 to Sep 2024',
+      text: 'Designed and built MITA (Microbit Accident Avoider), a smart vehicle prototype that detects an obstacle ahead and steers itself clear. It responds to 27,531 road deaths recorded in Indonesia in 2022.',
+      points: ['Working stage 1 prototype for Rp508,462, with avoidance triggered at 15 cm', 'Scientific paper ranked 2nd in Kota Depok, 1st in West Java and top 15 of 48 participants nationally, Pelajar Pelopor 2024', '3 stage roadmap aligned with 7 Sustainable Development Goals', 'Presented to government stakeholders, with mentoring from the AICI team at Universitas Indonesia'],
+      link: '/mita.html',
+    }],
   },
   {
     org: 'Ministry of Communication and Information Technology', place: 'Indonesia, 6 months',
@@ -140,21 +149,49 @@ export const jobs = [
   },
 ]
 
-export const awards = [
-  { rank: '2nd Place', title: 'Business Initiation Plan, 5ME2045 Business Competition II', org: 'Mata Garuda', date: 'Feb 2025', tag: 'Winner' },
-  { rank: 'Semifinalist', title: 'HSBPC Ganesha Business Management Festival 2025', org: 'Ganesha Business Management Festival', date: 'May 2025' },
-  { rank: 'Semifinalist', title: 'BRAND UI 2024, High School Business Plan Competition', org: 'HIMANIA FIA UI', date: 'Nov 2024' },
-  { rank: 'Semifinalist', title: 'UI Innovation War 2024, Business Plan Competition', org: 'BEM Universitas Indonesia', date: 'Oct 2024' },
-  { rank: 'Semifinalist', title: '180 Degrees Consulting Case Competition 2024', org: 'Universitas Gadjah Mada', date: 'Jul 2024' },
-  { rank: 'Best Project', title: 'Youth Leaders Exchange and Conference 2024', org: 'GoldNation', date: 'Apr 2024', tag: 'Winner' },
+export const orgs = [
+  {
+    org: 'Forum OSIS Jawa Barat', place: 'West Java', span: '2 years',
+    roles: [
+      { title: 'Brand Ambassador', meta: 'Oct 2023 to Jan 2025' },
+      { title: 'Vice Treasurer', meta: 'Feb 2023 to Sep 2023' },
+    ],
+  },
+  {
+    org: 'Youth Ranger Indonesia', place: 'Jakarta and Banten', span: '1 year 1 month',
+    roles: [{ title: 'Vice Treasurer', meta: 'Dec 2023 to Dec 2024', text: 'Deputy Treasurer of the Jakarta and Banten district, overseeing the finances of 2 regions.' }],
+  },
 ]
 
-// top: used in at least three of the seven client projects (from each repo's stack)
+export const awards = [
+  { cat: 'biz', rank: 'Semifinalist', title: 'HSBPC Ganesha Business Management Festival 2025', org: 'Ganesha Business Management Festival', date: 'May 2025', level: 'National' },
+  { cat: 'biz', rank: '2nd Place', title: 'Business Initiation Plan, 5ME2045 Business Competition II', org: 'Mata Garuda', date: 'Feb 2025', level: 'Regional', tag: 'Winner' },
+  { cat: 'biz', rank: 'Semifinalist', title: 'BRAND UI 2024, High School Business Plan Competition', org: 'HIMANIA FIA UI', date: 'Nov 2024', level: 'National' },
+  { cat: 'biz', rank: 'Semifinalist', title: 'UI Innovation War 2024, Business Plan Competition', org: 'BEM Universitas Indonesia', date: 'Oct 2024', level: 'National' },
+  { cat: 'biz', rank: 'Semifinalist', title: '180 Degrees Consulting Case Competition 2024', org: 'Universitas Gadjah Mada', date: 'Jul 2024', level: 'National' },
+  { cat: 'biz', rank: 'Gold Medal', title: "Best SDG's Project, Youth Leaders Exchange and Conference 2024, Kuala Lumpur", org: 'GoldNation', date: 'Apr 2024', level: 'International', tag: 'Winner', gold: true },
+  { cat: 'rnd', rank: 'Top 15', title: 'Scientific Paper, Pelajar Pelopor Keselamatan Lalu Lintas, National Level 2024, 48 Participants', org: 'Ministry of Transportation, Republic of Indonesia', date: '2024', level: 'National', tag: 'Winner' },
+  { cat: 'rnd', rank: '1st Place', title: 'Scientific Paper, Pelajar Pelopor Keselamatan Lalu Lintas, West Java Province 2024', org: 'Dinas Perhubungan Jawa Barat', date: '2024', level: 'Province', tag: 'Winner', gold: true },
+  { cat: 'rnd', rank: '2nd Place', title: 'Scientific Paper, Pelajar Pelopor Keselamatan Lalu Lintas, Kota Depok 2024', org: 'Dinas Perhubungan Kota Depok', date: '2024', level: 'City', tag: 'Winner' },
+]
+
+// core: the short list shown as highlighted tiles; skills: everything else, grouped
+export const coreSkills = [
+  { name: 'TypeScript', tag: 'Language', note: 'Typed code across the frontend and the server' },
+  { name: 'React', tag: 'Frontend', note: 'Component based interfaces and dashboards' },
+  { name: 'Next.js', tag: 'Frontend', note: 'Full stack React apps with server rendering' },
+  { name: 'Vite', tag: 'Frontend', note: 'Instant dev server and lean production builds' },
+  { name: 'Go', tag: 'Backend', note: 'Small and fast backend services' },
+  { name: 'REST APIs', tag: 'Backend', note: 'Clean APIs secured with JWT and OAuth' },
+  { name: 'PostgreSQL', tag: 'Data', note: 'Relational data, indexes and transactions' },
+  { name: 'Git and GitHub', tag: 'Workflow', note: 'Versioned work, reviews and deploys' },
+]
+
 export const skills = [
-  { group: 'Languages', items: ['TypeScript', 'JavaScript', 'PHP', 'Go', 'SQL', 'HTML and CSS'], top: ['JavaScript', 'PHP', 'TypeScript', 'SQL', 'HTML and CSS'] },
-  { group: 'Frontend', items: ['React', 'Next.js', 'Inertia.js', 'Tailwind CSS', 'Framer Motion', 'GSAP', 'shadcn/ui', 'Zustand'], top: ['Tailwind CSS', 'React', 'Inertia.js'] },
-  { group: 'Backend', items: ['Laravel', 'Filament', 'Laravel Sanctum', 'Node.js', 'Prisma', 'Drizzle ORM', 'REST APIs', 'Zod'], top: ['Laravel', 'Laravel Sanctum'] },
-  { group: 'Data and cloud', items: ['PostgreSQL', 'MySQL', 'SQLite', 'Supabase', 'Neon', 'Vercel', 'Git and GitHub'], top: ['PostgreSQL', 'Git and GitHub'] },
-  { group: '3D and creative', items: ['Three.js', 'React Three Fiber', 'GLSL shaders', 'WebAudio', 'MediaPipe', 'cannon.js'], top: ['Three.js'] },
-  { group: 'Product and business', items: ['Business planning', 'Pitching', 'Client requirements', 'CMS design', 'Booking and admissions flows', 'Testing with Vitest and PHPUnit'], top: ['Client requirements', 'CMS design', 'Booking and admissions flows'] },
+  { group: 'Languages', items: ['JavaScript', 'PHP', 'Python', 'SQL', 'HTML', 'CSS'] },
+  { group: 'Frontend', items: ['Tailwind CSS', 'Inertia.js', 'shadcn/ui', 'GSAP', 'Zustand', 'ESLint', 'Prettier'] },
+  { group: 'Backend and APIs', items: ['Laravel', 'Laravel Sanctum', 'Filament', 'Node.js', 'Prisma', 'JSON APIs', 'JWT', 'OAuth', 'Redis', 'Nginx', 'WebSockets'] },
+  { group: 'Databases and cloud', items: ['Database indexes', 'Transactions and ACID', 'MySQL', 'SQLite', 'Supabase', 'Neon', 'Vercel', 'Cloudflare'] },
+  { group: 'Security and testing', items: ['HTTPS', 'CORS', 'OWASP risks', 'bcrypt hashing', 'Unit testing', 'Integration testing', 'Vitest', 'Playwright', 'PHPUnit'] },
+  { group: 'AI and 3D', items: ['Claude Code', 'Three.js', 'React Three Fiber', 'GLSL shaders', 'MediaPipe'] },
 ]
