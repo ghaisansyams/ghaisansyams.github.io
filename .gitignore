@@ -2,3 +2,12 @@ node_modules
 dist
 .DS_Store
 .vite
+.env
+.env.local
+.vercel
+
+# raw source files kept locally (optimised copies live in public/)
+*.mov
+/logo kemenhub.png
+/logo skillage*.jpg
+/Screen Shot *.png
