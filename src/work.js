@@ -1,19 +1,23 @@
 import './style.css'
-import { projects } from './data.js'
+import { projects } from './ldata.js'
+import { tr, applyStatic, mountSwitch } from './i18n.js'
+// import './chat.js' (AI chat off on GitHub Pages)
 import { esc, slug, reduce, arrow, frame, status, links, watchVideos, reveal, clientBlock } from './shared.js'
 
 const $ = s => document.querySelector(s)
-const types = ['All', ...new Set(projects.map(p => p.type))]
-let filter = 'All'
+applyStatic()
+mountSwitch()
+const types = [tr('All'), ...new Set(projects.map(p => p.type))]
+let filter = types[0]
 
 $('#filters').innerHTML = types.map(t => {
-  const n = t === 'All' ? projects.length : projects.filter(p => p.type === t).length
+  const n = t === types[0] ? projects.length : projects.filter(p => p.type === t).length
   return `<button role="tab" class="pill-f" data-f="${esc(t)}" aria-selected="${t === filter}">${esc(t)}<span>${n}</span></button>`
 }).join('')
 
 function render() {
-  const list = projects.filter(p => filter === 'All' || p.type === filter)
-  $('#workCount').textContent = `${list.length} of ${projects.length} projects · ${projects.filter(p => p.status === 'Live').length} live in production`
+  const list = projects.filter(p => filter === types[0] || p.type === filter)
+  $('#workCount').textContent = tr('{a} of {b} projects · {c} live in production', { a: list.length, b: projects.length, c: projects.filter(p => p.status === 'Live').length })
   $('#workGrid').innerHTML = list.map((p, i) => `
   <a class="wcard reveal" href="#${slug(p.name)}" data-slug="${slug(p.name)}" style="transition-delay:${(i % 2) * 90}ms">
     ${frame(p)}
@@ -23,7 +27,7 @@ function render() {
       <p class="sub">${esc(p.sub)}</p>
       ${clientBlock(p)}
       <div class="stackrow">${p.stack.map(s => `<span>${esc(s)}</span>`).join('')}</div>
-      <span class="more">View project ${arrow}</span>
+      <span class="more">${tr('View project')} ${arrow}</span>
     </div>
   </a>`).join('')
   reveal()
@@ -56,16 +60,16 @@ function open(s) {
         ${clientBlock(p)}
       </div>
       <div>
-        <p class="eyebrow">Highlights</p>
+        <p class="eyebrow">${tr('Highlights')}</p>
         <ul class="pts">${p.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-        <p class="eyebrow">Stack</p>
+        <p class="eyebrow">${tr('Stack')}</p>
         <div class="m-stack">${p.stack.map(s => `<span class="tag">${esc(s)}</span>`).join('')}</div>
         <div class="links">${links(p)}</div>
       </div>
     </div>
     <nav class="m-nav">
-      <a href="#${slug(prev.name)}"><small>Previous</small>${esc(prev.name)}</a>
-      <a href="#${slug(next.name)}"><small>Next</small>${esc(next.name)}</a>
+      <a href="#${slug(prev.name)}"><small>${tr('Previous')}</small>${esc(prev.name)}</a>
+      <a href="#${slug(next.name)}"><small>${tr('Next')}</small>${esc(next.name)}</a>
     </nav>`
   if (!modal.classList.contains('open')) lastFocus = document.activeElement
   modal.classList.add('open')
