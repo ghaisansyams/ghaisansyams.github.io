@@ -1,4 +1,5 @@
 // Helpers shared by the home page and the all projects page.
+import { tr } from './i18n.js'
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
 export const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')
 export const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -18,8 +19,7 @@ export function frame(p) {
 export const status = p => `<span class="tag status ${p.status === 'Live' ? '' : 'wip'}">${esc(p.status)}</span>`
 
 export function links(p) {
-  return `${p.live ? `<a class="btn solid sm" href="${p.live}" target="_blank" rel="noopener">Visit site</a>` : ''}
-    ${p.repo ? `<a class="btn sm" href="${p.repo}" target="_blank" rel="noopener">GitHub</a>` : `<span class="tag">Private repository</span>`}`
+  return p.live ? `<a class="btn solid sm" href="${p.live}" target="_blank" rel="noopener">${tr('Visit site')}</a>` : ''
 }
 
 // play videos only while they are on screen
@@ -51,5 +51,5 @@ export function reveal(root = document) {
 }
 
 export function clientBlock(p) {
-  return `<div class="client-block"><p class="eyebrow">Client</p><span class="client-logo lg-${p.logo.split('/').pop().split('.')[0]}" title="${esc(p.client)}"><img src="${p.logo}" alt="${esc(p.client)}" /></span></div>`
+  return `<div class="client-block"><p class="eyebrow">${tr('Client')}</p><span class="client-logo lg-${p.logo.split('/').pop().split('.')[0]}" title="${esc(p.client)}"><img src="${p.logo}" alt="${esc(p.client)}" /></span></div>`
 }
