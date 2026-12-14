@@ -128,8 +128,8 @@ export const jobs = [
       },
       {
         title: 'Web Developer', meta: 'Internship · May 2026 to Aug 2026',
-        text: 'Started on 18 May 2026 with web foundations, then moved into full stack and 3D work. 42 GitHub repositories outside the client projects show that path.',
-        points: ['Completed 17 of 17 Laravel 11 lessons and built 6 learning projects with HTML, CSS, Tailwind, JavaScript and Laravel, 4 of them published live', 'Contributed to the internal Spero ERP: job types and review materials on Kanban cards, and moving cards without a page reload', '10 product apps, including KerjaanKita for project management, EventFlow ERP, Skill Village Wallet and Lexiband, built on 148 vocabulary entries', 'Manajemen Pesantren, a school ERP with 14 modules, 226 data models and 1,876 automated tests', '24 repositories of 3D games and interactive experiences with Three.js and WebGL, including Arkade Semesta with 8 games in one hub'],
+        text: 'Started on 18 May 2026 and built 42 projects outside client work, all versioned on GitHub: 18 websites and web apps, and 24 3D experiences.',
+        points: ['10 product apps, including KerjaanKita for project management, EventFlow ERP with encrypted QR tickets, ENDORSE, an influencer marketplace, and Puri Depok Mas, a real estate site with a mortgage simulator', 'Manajemen Pesantren, a school ERP with 14 modules, 226 data models and 1,876 automated tests, plus Skill Village Wallet, a ledger based student wallet connected to a point of sale', 'Lexiband, a vocabulary trainer built on 148 entries with IELTS writing marking, and Doa Harian, a PWA with 101 prerendered pages', '24 3D games and interactive experiences with Three.js, React Three Fiber and WebGL, including Kota Nusantara, a city builder, Arkade Semesta with 8 games in one hub, and perangdunia, a war game across 8 maps', '6 of them are controlled by webcam hand or body tracking with MediaPipe, such as Basket Sakti, Raga Sakti and HANDFIELD'],
         more: { href: 'https://ghaisansyams.vercel.app', label: 'See these builds' },
       },
     ],
@@ -138,8 +138,8 @@ export const jobs = [
     org: 'Ministry of Transportation, Republic of Indonesia', place: 'Indonesia, 5 months',
     roles: [{
       title: 'Students as Pioneers of Road Traffic and Transportation Safety 2024', meta: 'May 2024 to Sep 2024',
-      text: 'Designed and built MITA (Microbit Accident Avoider), a smart vehicle prototype that detects an obstacle ahead and steers itself clear. It responds to 27,531 road deaths recorded in Indonesia in 2022.',
-      points: ['Working stage 1 prototype for Rp508,462, with avoidance triggered at 15 cm', 'Scientific paper ranked 2nd in Kota Depok, 1st in West Java and top 15 of 48 participants nationally, Pelajar Pelopor 2024', '3 stage roadmap aligned with 7 Sustainable Development Goals', 'Presented to government stakeholders, with mentoring from the AICI team at Universitas Indonesia'],
+      text: 'Developed MITA (Microbit Accident Avoider) for the Ministry\'s road safety program, a smart vehicle prototype that detects an obstacle ahead and steers itself clear, in response to 27,531 road deaths recorded in Indonesia in 2022.',
+      points: ['Engineered the sensing core: a BBC micro:bit V2 as the processor, paired with an HC SR04 ultrasonic sensor that measures the distance ahead', 'Assembled the vehicle on a Yahboom Tiny:bit chassis with 2 driven wheels, a rechargeable battery, a front LED, a power switch and a micro USB port for charging and code upload', 'Programmed the avoidance logic in Microsoft MakeCode: the sensor reads every 100 ms, and at 15 cm the car reverses, spins right and continues on a clear path', 'Planned a 3 stage roadmap from this prototype to a single seat vehicle and then a 4 seat vehicle, aligned with 7 Sustainable Development Goals', 'Scientific paper ranked top 15 of 48 nationally, 1st in West Java and 2nd in Kota Depok, Pelajar Pelopor 2024', 'Presented to government stakeholders, with mentoring from the AICI team at Universitas Indonesia'],
       link: '/mita.html',
     }],
   },
