@@ -3,7 +3,8 @@ import { projects, rnd, jobs, orgs, awards, skills, coreSkills, games } from './
 import { tr, applyStatic, mountSwitch } from './i18n.js'
 // the AI chat is switched off while the site is hosted on GitHub Pages (no server for /api/chat)
 // import './chat.js'
-import { esc, slug, reduce, arrow, frame as frameHTML, status, links, watchVideos, clientBlock } from './shared.js'
+import { esc, slug, reduce, arrow, frame as frameHTML, status, links, watchVideos, clientBlock, gameCard } from './shared.js'
+import './visitors.js'
 
 const $ = (s, r = document) => r.querySelector(s)
 applyStatic()
@@ -123,10 +124,10 @@ rail.addEventListener('dragstart', e => e.preventDefault())
 
 // skills: a short core stack as highlighted tiles, the rest as plain chips
 $('#coreGrid').innerHTML = coreSkills.map((c, i) => `
-<article class="core-card reveal" style="--i:${i}">
+<article class="core-card reveal${c.learning ? ' learning' : ''}" style="--i:${i}">
   <span class="shine" aria-hidden="true"></span>
   <p class="k"><span>${esc(c.tag)}</span><span>${String(i + 1).padStart(2, '0')}</span></p>
-  <div><h4>${esc(c.name)}</h4><p>${esc(c.note)}</p></div>
+  <div>${c.learning ? `<span class="learn">${tr('Currently learning')}</span>` : ''}<h4>${esc(c.name)}</h4><p>${esc(c.note)}</p></div>
 </article>`).join('')
 document.querySelectorAll('.core-card').forEach(el => el.addEventListener('pointermove', e => {
   const r = el.getBoundingClientRect()
@@ -157,12 +158,22 @@ $('#orgs').innerHTML = orgs.map(o => `
   }
 }
 
-// timeline
+// timeline: a recruiter scans, so each role opens with three points
+const SHOWN = 3
 $('#timeline').insertAdjacentHTML('beforeend', jobs.map(j => `
 <div class="job reveal">
   <div><h3>${esc(j.org)}</h3><p class="place">${esc(j.place)}</p></div>
-  <div>${j.roles.map(r => `<div class="role"><h4>${esc(r.title)}${r.now ? `<span class="now">${tr('Current')}</span>` : ''}</h4><p class="m">${esc(r.meta)}</p>${r.text ? `<p>${esc(r.text)}</p>` : ''}${r.points ? `<ul class="role-pts">${r.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${r.more ? `<a class="more-link" href="${r.more.href}" target="_blank" rel="noopener">${esc(r.more.label)} ${arrow}</a>` : ''}${r.link ? `<a class="case-link" href="${r.link}">${tr('Read the MITA case study')} ${arrow}</a>` : ''}</div>`).join('')}</div>
+  <div>${j.roles.map(r => `<div class="role"><h4>${esc(r.title)}${r.now ? `<span class="now">${tr('Current')}</span>` : ''}</h4><p class="m">${esc(r.meta)}</p>${r.text ? `<p>${esc(r.text)}</p>` : ''}${r.points ? `<ul class="role-pts">${r.points.map((x, i) => `<li${i >= SHOWN ? ' class="extra"' : ''}>${esc(x)}</li>`).join('')}</ul>` : ''}${r.points?.length > SHOWN ? `<button type="button" class="pts-toggle" aria-expanded="false">${tr('Show all')} (${r.points.length})</button>` : ''}${r.more ? `<a class="more-link" href="${r.more.href}" target="_blank" rel="noopener">${esc(r.more.label)} ${arrow}</a>` : ''}${r.link ? `<a class="case-link" href="${r.link}">${tr('Read the MITA case study')} ${arrow}</a>` : ''}</div>`).join('')}</div>
 </div>`).join(''))
+
+$('#timeline').addEventListener('click', e => {
+  const b = e.target.closest('.pts-toggle')
+  if (!b) return
+  const list = b.previousElementSibling, open = list.classList.toggle('all')
+  b.setAttribute('aria-expanded', open)
+  b.textContent = open ? tr('Show less') : `${tr('Show all')} (${list.children.length})`
+  dispatchEvent(new Event('resize')) // the timeline line follows the new height
+})
 
 // awards
 const awardGroups = [
@@ -181,11 +192,16 @@ $('#awards').innerHTML = awardGroups.map(g => {
 }).join('')
 
 // games
-$('#gamesTrack').innerHTML = games.map(g => `
-<a class="gcard" href="${g.url}" target="_blank" rel="noopener" style="--c:${g.color}">
-  <div class="ph">${g.videos ? `<video data-src="${g.videos[0]}" data-list="${g.videos.join(',')}" poster="${g.img}" muted playsinline preload="none" ${g.videos.length > 1 ? '' : 'loop'} aria-label="${esc(g.name)} gameplay"></video><span class="vtag">${tr('Gameplay')}</span>` : `<img src="${g.img}" alt="${esc(g.name)}" loading="lazy" />`}</div>
-  <div class="b"><h3>${esc(g.name)}<span></span></h3><p>${esc(g.text)}</p><span class="play">${tr('Play now')}</span></div>
-</a>`).join('')
+// five favourites with gameplay clips, then a card that leads to the full list
+const best = ['Kota Nusantara', 'Arkade Semesta', 'Selam Cahaya', 'Basket Sakti', 'Diecast Rally'].map(n => games.find(g => g.name === n))
+const restGames = games.filter(g => !best.includes(g))
+$('#gamesTrack').innerHTML = best.map(gameCard).join('') + `
+<a class="gcard gmore" href="/games.html">
+  <p class="eyebrow">${tr('Showing {a} of {b} games', { a: best.length, b: games.length })}</p>
+  <div class="gmore-ph">${restGames.slice(0, 4).map(g => `<img src="${g.img}" alt="" loading="lazy" />`).join('')}</div>
+  <h3>${tr('Want to see')} <em>${tr('the rest?')}</em></h3>
+  <span class="btn solid sm">${tr('Show all games')} ${arrow}</span>
+</a>`
 
 // reveal on view
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .15, rootMargin: '0px 0px -6% 0px' })

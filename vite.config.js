@@ -25,6 +25,7 @@ export default defineConfig(({ mode }) => ({
         main: resolve(import.meta.dirname, 'index.html'),
         work: resolve(import.meta.dirname, 'work.html'),
         mita: resolve(import.meta.dirname, 'mita.html'),
+        games: resolve(import.meta.dirname, 'games.html'),
       },
     },
   },

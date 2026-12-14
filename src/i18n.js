@@ -36,7 +36,6 @@ const ID = {
   '{n} screenshot': 'Tangkapan layar {n}', '{n} video': 'Video {n}', '{n} gameplay': 'Gameplay {n}',
   'All': 'Semua',
   // experience descriptions
-  'Building client products from scratch, from database design and admin CMS to production deployment.': 'Membangun produk klien dari nol, mulai dari desain database dan CMS admin sampai deployment ke produksi.',
   '8 client projects handled: company sites, booking and ticketing, booth games, schools and a business system': '8 proyek klien ditangani: situs perusahaan, booking dan tiket, game booth, sekolah, dan sistem bisnis',
   '5 live in production: Hololabs, Kelas Bermain, Krista Food Games, Spero.id and Skillage Laundry': '5 sudah live di produksi: Hololabs, Kelas Bermain, Krista Food Games, Spero.id, dan Skillage Laundry',
   '3 in progress: Holomoc, MAHA Islamic School and Rahmadhatul Aisy Tahfidz School': '3 masih dikerjakan: Holomoc, MAHA Islamic School, dan Rahmadhatul Aisy Tahfidz School',
@@ -77,6 +76,27 @@ const ID = {
   'business plan practice from 6 competition results': 'pengalaman business plan dari 6 prestasi lomba',
   'a research question or a real need': 'pertanyaan riset atau kebutuhan nyata',
   'curiosity and a first prototype, the way MITA started': 'rasa ingin tahu dan prototipe pertama, seperti awal mula MITA',
+  'Five favourites with gameplay clips, built in Three.js and WebGL. Scroll sideways, click to play.': 'Lima favorit dengan klip gameplay, dibuat dengan Three.js dan WebGL. Scroll ke samping, klik untuk bermain.',
+  'Showing {a} of {b} games': 'Menampilkan {a} dari {b} game',
+  'Show all games': 'Lihat semua game',
+  'All games · Ghaisan Raziq Syams': 'Semua game · Ghaisan Raziq Syams',
+  'All 3D': 'Semua game',
+  'games.': '3D.',
+  'Thirteen playable experiments in Three.js and WebGL. Click one to play.': 'Tiga belas eksperimen yang bisa dimainkan di Three.js dan WebGL. Klik untuk bermain.',
+  'Show all': 'Lihat semua',
+  'Show less': 'Tampilkan lebih sedikit',
+  'My role': 'Peran saya',
+  'I designed and built this myself. Hosting on the company server through Cloudflare is handled by the senior team.': 'Desain dan pembangunannya saya kerjakan sendiri. Hosting ke server perusahaan lewat Cloudflare ditangani tim senior.',
+  'I build every client product myself: UI/UX, frontend, backend and database. Hosting through Cloudflare is handled by the senior team, who manage the company servers.': 'Setiap produk klien saya kerjakan sendiri: UI/UX, frontend, backend, dan database. Hosting lewat Cloudflare ditangani tim senior yang mengelola server perusahaan.',
+  'Currently learning': 'Sedang dipelajari', 'Systems': 'Sistem', 'Testing and quality': 'Testing dan kualitas',
+  'Learning it for small and fast backend services': 'Sedang dipelajari untuk layanan backend yang ringan dan cepat',
+  'Learning it for safe and fast systems programming': 'Sedang dipelajari untuk pemrograman sistem yang aman dan cepat',
+  'The Ministry, in collaboration with Siberkreasi, ran the 2021 Digital Literacy Webinar with free online classes built on 4 pillars: Digital Skill, Digital Ethics, Digital Safety and Digital Culture. The program targets 50 million people in 514 districts and cities across 34 provinces by 2024, or 12,448,750 unique participants each year.': 'Kementerian bersama Siberkreasi menyelenggarakan Webinar Literasi Digital 2021 berupa kelas online gratis dengan 4 pilar: Digital Skill, Digital Ethics, Digital Safety, dan Digital Culture. Program ini menargetkan 50 juta orang di 514 kabupaten dan kota di 34 provinsi sampai 2024, atau 12.448.750 peserta unik setiap tahun.',
+  'Set up cameras, microphones, lighting and audio and video mixing consoles, and tested every technical aspect before each webinar began': 'Menyiapkan kamera, mikrofon, pencahayaan, serta mixer audio dan video, dan menguji semua aspek teknis sebelum webinar dimulai',
+  'Hosted the Zoom room, admitted participants and selected who could put questions to the resource persons and key opinion leaders': 'Menjadi host ruang Zoom, menerima peserta, dan memilih peserta yang bertanya kepada narasumber dan KOL',
+  'Recorded the sessions and made transcripts of the resource persons and key opinion leaders': 'Merekam kegiatan dan membuat transkrip dari narasumber dan KOL',
+  'Secret found': 'Rahasia ditemukan', 'people have seen this website': 'orang sudah melihat website ini', 'The counter is not reachable right now': 'Penghitung sedang tidak bisa diakses',
+  'National, out of 48': 'Nasional, dari 48 peserta',
   // stats
   'Real client projects': 'Proyek klien nyata', 'Live in production': 'Sudah live di produksi', 'School platforms': 'Platform sekolah', '3D games on the side': 'Game 3D sampingan',
   // statuses and types
@@ -120,7 +140,6 @@ const ID = {
   'Ministry of Transportation, Republic of Indonesia': 'Kementerian Perhubungan Republik Indonesia', 'Indonesia': 'Indonesia', 'West Java': 'Jawa Barat', 'Jakarta and Banten': 'Jakarta dan Banten',
   'Students as Pioneers of Road Traffic and Transportation Safety 2024': 'Pelajar Pelopor Keselamatan Lalu Lintas dan Angkutan Jalan 2024',
   'Ministry of Communication and Information Technology': 'Kementerian Komunikasi dan Informatika', 'Crew Member': 'Anggota Kru',
-  'Crew for the 2021 Digital Literacy Webinar, a program targeting 50 million people across 514 districts and cities. Set up cameras, audio and mixing, hosted the Zoom room and made transcripts.': 'Kru Webinar Literasi Digital 2021, program yang menargetkan 50 juta orang di 514 kabupaten dan kota. Menyiapkan kamera, audio dan mixing, mengelola ruang Zoom, serta membuat transkrip.',
   // awards
   '2nd Place': 'Juara 2', 'Semifinalist': 'Semifinalis', 'Best Project': 'Proyek Terbaik', 'Winner': 'Pemenang', 'Gold Medal': 'Medali Emas', 'International': 'Internasional', 'National': 'Nasional', 'Regional': 'Regional',
   // games

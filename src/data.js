@@ -123,7 +123,7 @@ export const jobs = [
     roles: [
       {
         title: 'Full Stack Web Developer', meta: 'Contract · Sep 2026 to now', now: true,
-        text: 'Building client products from scratch, from database design and admin CMS to production deployment.',
+        text: 'I build every client product myself: UI/UX, frontend, backend and database. Hosting through Cloudflare is handled by the senior team, who manage the company servers.',
         points: ['8 client projects handled: company sites, booking and ticketing, booth games, schools and a business system', '5 live in production: Hololabs, Kelas Bermain, Krista Food Games, Spero.id and Skillage Laundry', '3 in progress: Holomoc, MAHA Islamic School and Rahmadhatul Aisy Tahfidz School', 'Core stack: Laravel, Next.js, React, TypeScript and PostgreSQL'],
       },
       {
@@ -139,13 +139,13 @@ export const jobs = [
     roles: [{
       title: 'Students as Pioneers of Road Traffic and Transportation Safety 2024', meta: 'May 2024 to Sep 2024',
       text: 'Developed MITA (Microbit Accident Avoider) for the Ministry\'s road safety program, a smart vehicle prototype that detects an obstacle ahead and steers itself clear, in response to 27,531 road deaths recorded in Indonesia in 2022.',
-      points: ['Engineered the sensing core: a BBC micro:bit V2 as the processor, paired with an HC SR04 ultrasonic sensor that measures the distance ahead', 'Assembled the vehicle on a Yahboom Tiny:bit chassis with 2 driven wheels, a rechargeable battery, a front LED, a power switch and a micro USB port for charging and code upload', 'Programmed the avoidance logic in Microsoft MakeCode: the sensor reads every 100 ms, and at 15 cm the car reverses, spins right and continues on a clear path', 'Planned a 3 stage roadmap from this prototype to a single seat vehicle and then a 4 seat vehicle, aligned with 7 Sustainable Development Goals', 'Scientific paper ranked top 15 of 48 nationally, 1st in West Java and 2nd in Kota Depok, Pelajar Pelopor 2024', 'Presented to government stakeholders, with mentoring from the AICI team at Universitas Indonesia'],
+      points: ['Engineered the sensing core: a BBC micro:bit V2 as the processor, paired with an HC SR04 ultrasonic sensor that measures the distance ahead', 'Programmed the avoidance logic in Microsoft MakeCode: the sensor reads every 100 ms, and at 15 cm the car reverses, spins right and continues on a clear path', 'Scientific paper ranked top 15 of 48 nationally, 1st in West Java and 2nd in Kota Depok, Pelajar Pelopor 2024', 'Assembled the vehicle on a Yahboom Tiny:bit chassis with 2 driven wheels, a rechargeable battery, a front LED, a power switch and a micro USB port for charging and code upload', 'Planned a 3 stage roadmap from this prototype to a single seat vehicle and then a 4 seat vehicle, aligned with 7 Sustainable Development Goals', 'Presented to government stakeholders, with mentoring from the AICI team at Universitas Indonesia'],
       link: '/mita.html',
     }],
   },
   {
     org: 'Ministry of Communication and Information Technology', place: 'Indonesia, 6 months',
-    roles: [{ title: 'Crew Member', meta: 'Jul 2021 to Dec 2021', text: 'Crew for the 2021 Digital Literacy Webinar, a program targeting 50 million people across 514 districts and cities. Set up cameras, audio and mixing, hosted the Zoom room and made transcripts.' }],
+    roles: [{ title: 'Crew Member', meta: 'Jul 2021 to Dec 2021', text: 'The Ministry, in collaboration with Siberkreasi, ran the 2021 Digital Literacy Webinar with free online classes built on 4 pillars: Digital Skill, Digital Ethics, Digital Safety and Digital Culture. The program targets 50 million people in 514 districts and cities across 34 provinces by 2024, or 12,448,750 unique participants each year.', points: ['Set up cameras, microphones, lighting and audio and video mixing consoles, and tested every technical aspect before each webinar began', 'Hosted the Zoom room, admitted participants and selected who could put questions to the resource persons and key opinion leaders', 'Recorded the sessions and made transcripts of the resource persons and key opinion leaders'] }],
   },
 ]
 
@@ -181,17 +181,17 @@ export const coreSkills = [
   { name: 'React', tag: 'Frontend', note: 'Component based interfaces and dashboards' },
   { name: 'Next.js', tag: 'Frontend', note: 'Full stack React apps with server rendering' },
   { name: 'Vite', tag: 'Frontend', note: 'Instant dev server and lean production builds' },
-  { name: 'Go', tag: 'Backend', note: 'Small and fast backend services' },
   { name: 'REST APIs', tag: 'Backend', note: 'Clean APIs secured with JWT and OAuth' },
   { name: 'PostgreSQL', tag: 'Data', note: 'Relational data, indexes and transactions' },
-  { name: 'Git and GitHub', tag: 'Workflow', note: 'Versioned work, reviews and deploys' },
+  { name: 'Go', tag: 'Backend', note: 'Learning it for small and fast backend services', learning: true },
+  { name: 'Rust', tag: 'Systems', note: 'Learning it for safe and fast systems programming', learning: true },
 ]
 
 export const skills = [
-  { group: 'Languages', items: ['JavaScript', 'PHP', 'Python', 'SQL', 'HTML', 'CSS'] },
-  { group: 'Frontend', items: ['Tailwind CSS', 'Inertia.js', 'shadcn/ui', 'GSAP', 'Zustand', 'ESLint', 'Prettier'] },
-  { group: 'Backend and APIs', items: ['Laravel', 'Laravel Sanctum', 'Filament', 'Node.js', 'Prisma', 'JSON APIs', 'JWT', 'OAuth', 'Redis', 'Nginx', 'WebSockets'] },
-  { group: 'Databases and cloud', items: ['Database indexes', 'Transactions and ACID', 'MySQL', 'SQLite', 'Supabase', 'Neon', 'Vercel', 'Cloudflare'] },
-  { group: 'Security and testing', items: ['HTTPS', 'CORS', 'OWASP risks', 'bcrypt hashing', 'Unit testing', 'Integration testing', 'Vitest', 'Playwright', 'PHPUnit'] },
-  { group: 'AI and 3D', items: ['Claude Code', 'Three.js', 'React Three Fiber', 'GLSL shaders', 'MediaPipe'] },
+  { group: 'Languages', items: ['JavaScript', 'PHP', 'SQL', 'Python', 'HTML', 'CSS'] },
+  { group: 'Frontend', items: ['Tailwind CSS', 'Inertia.js', 'Blade', 'Alpine.js', 'shadcn/ui', 'Framer Motion', 'GSAP', 'Zustand', 'TanStack Query', 'React Hook Form', 'Zod'] },
+  { group: 'Backend and APIs', items: ['Laravel', 'Laravel Sanctum', 'Laravel Reverb', 'Filament', 'Node.js', 'Prisma', 'Drizzle', 'NextAuth.js'] },
+  { group: 'Databases and cloud', items: ['MySQL', 'SQLite', 'Supabase', 'Neon', 'Vercel', 'GitHub Actions', 'Git and GitHub'] },
+  { group: 'Testing and quality', items: ['PHPUnit', 'Vitest', 'Playwright', 'ESLint', 'Prettier', 'Oxlint', 'bcrypt hashing'] },
+  { group: 'AI and 3D', items: ['Claude API', 'Claude Code', 'Three.js', 'React Three Fiber', 'GLSL shaders', 'MediaPipe'] },
 ]

@@ -501,3 +501,24 @@ html[lang="id"] .hero-title{font-size:clamp(38px,4.7vw,76px)}
 .collab-cta .btn{border-color:rgba(255,255,255,.4);color:#fff}.collab-cta .btn:hover{border-color:#fff}
 .collab-cta .btn.light{background:#fff;border-color:#fff;color:var(--ink)}
 @media (max-width:860px){.contact{padding-top:80px}.collab{padding:44px 22px 28px;border-radius:24px}.lanes{grid-template-columns:1fr;margin-top:32px}.lane h3{font-size:36px;margin:18px 0 8px}.collab-cta .btn{flex:1 1 100%;justify-content:center}}
+
+.gmore{display:flex;flex-direction:column;justify-content:center;gap:18px;padding:28px}
+.gmore h3{display:block;font-size:34px;line-height:1.1}
+.gmore-ph{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gmore .gmore-ph img{aspect-ratio:16/10;height:auto;border-radius:12px}
+.gmore .btn{align-self:flex-start}
+.games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px;padding-top:36px}
+.games-grid .gcard{width:auto}
+
+.role-pts li.extra{display:none}.role-pts.all li.extra{display:list-item}
+.pts-toggle{margin-top:12px;padding:7px 14px;border:1px solid var(--line);border-radius:99px;background:#fff;font:600 13.5px var(--sans);color:var(--accent);cursor:pointer;transition:border-color .2s,background .2s}.pts-toggle:hover{border-color:var(--accent);background:#f2f2fb}
+.pts-toggle~.more-link,.pts-toggle~.case-link{display:flex;width:fit-content}
+
+.who{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-start}.role-block .eyebrow{font-size:12px;margin-bottom:10px}
+.role-tags{display:flex;flex-wrap:wrap;gap:6px}.role-tags span{padding:6px 12px;border-radius:99px;background:#ececf9;color:var(--accent);font-size:13px;font-weight:600}
+.host-note{margin-top:14px;font-size:14px;color:var(--mute);max-width:520px}
+.who{margin:16px 0 20px}.who .client-block{margin:0}
+
+.core-card.learning{background:linear-gradient(150deg,#f0dcae,#cfae6c);color:#2b2008;box-shadow:0 18px 36px -28px rgba(120,90,20,.8)}
+.core-card.learning.in:hover{box-shadow:0 28px 48px -24px rgba(120,90,20,.8)}
+.core-card.learning .k{color:rgba(43,32,8,.65)}.core-card.learning h4+p{color:rgba(43,32,8,.82)}
+.learn{display:inline-block;margin-bottom:8px;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.72);font-size:11.5px;font-weight:600;color:#6b4e0d}

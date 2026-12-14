@@ -607,3 +607,5 @@ reveal()
   setPlay(playing)
   size(); d = measure(); draw(); ui()
 }
+
+import('./visitors.js')

@@ -3,6 +3,7 @@ import { projects } from './ldata.js'
 import { tr, applyStatic, mountSwitch } from './i18n.js'
 // import './chat.js' (AI chat off on GitHub Pages)
 import { esc, slug, reduce, arrow, frame, status, links, watchVideos, reveal, clientBlock } from './shared.js'
+import './visitors.js'
 
 const $ = s => document.querySelector(s)
 applyStatic()
@@ -58,6 +59,7 @@ function open(s) {
         <p class="sub">${esc(p.sub)}</p>
         <p class="txt">${esc(p.text)}</p>
         ${clientBlock(p)}
+        <p class="host-note">${tr('I designed and built this myself. Hosting on the company server through Cloudflare is handled by the senior team.')}</p>
       </div>
       <div>
         <p class="eyebrow">${tr('Highlights')}</p>

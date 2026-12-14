@@ -51,5 +51,11 @@ export function reveal(root = document) {
 }
 
 export function clientBlock(p) {
-  return `<div class="client-block"><p class="eyebrow">${tr('Client')}</p><span class="client-logo lg-${p.logo.split('/').pop().split('.')[0]}" title="${esc(p.client)}"><img src="${p.logo}" alt="${esc(p.client)}" /></span></div>`
+  return `<div class="who"><div class="client-block"><p class="eyebrow">${tr('Client')}</p><span class="client-logo lg-${p.logo.split('/').pop().split('.')[0]}" title="${esc(p.client)}"><img src="${p.logo}" alt="${esc(p.client)}" /></span></div><div class="role-block"><p class="eyebrow">${tr('My role')}</p><p class="role-tags"><span>UI/UX</span><span>Frontend</span><span>Backend</span></p></div></div>`
 }
+
+export const gameCard = g => `
+<a class="gcard" href="${g.url}" target="_blank" rel="noopener" style="--c:${g.color}">
+  <div class="ph">${g.videos ? `<video data-src="${g.videos[0]}" data-list="${g.videos.join(',')}" poster="${g.img}" muted playsinline preload="none" ${g.videos.length > 1 ? '' : 'loop'} aria-label="${esc(g.name)} gameplay"></video><span class="vtag">${tr('Gameplay')}</span>` : `<img src="${g.img}" alt="${esc(g.name)}" loading="lazy" />`}</div>
+  <div class="b"><h3>${esc(g.name)}<span></span></h3><p>${esc(g.text)}</p><span class="play">${tr('Play now')}</span></div>
+</a>`
