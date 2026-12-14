@@ -4,22 +4,21 @@ import './visitors.css'
 import { tr } from './i18n.js'
 
 const API = 'https://abacus.jasoncameron.dev'
-const KEY = 'ghaisansyams.github.io/visitors'
-const START = 250 // the counter opens here
+const KEY = 'ghaisansyams.github.io/views' // real visits only, counted from zero
 
 // one count per browser, and only on the live site, so local previews and refreshes do not add up
 const live = location.hostname === 'ghaisansyams.github.io' && !navigator.webdriver
-let counted = !!localStorage.getItem('counted')
+let counted = !!localStorage.getItem('viewed')
 
 async function read(add) {
   const r = await fetch(`${API}/${add ? 'hit' : 'get'}/${KEY}`)
-  if (r.status === 404) return START // nobody has been counted yet
+  if (r.status === 404) return 0 // nobody has been counted yet
   if (!r.ok) throw new Error(r.status)
-  return START + (await r.json()).value
+  return (await r.json()).value
 }
 
 const first = live && !counted
-  ? read(true).then(n => { localStorage.setItem('counted', '1'); counted = true; return n })
+  ? read(true).then(n => { localStorage.setItem('viewed', '1'); counted = true; return n })
   : null
 first?.catch(() => {})
 
@@ -49,7 +48,7 @@ if (name) {
     try {
       const n = await (first && !counted ? first : read(false)), t0 = performance.now()
       sub.textContent = tr('people have seen this website')
-      const tick = t => { const k = Math.min(1, (t - t0) / 900); out.textContent = Math.round(START + (n - START) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick) }
+      const tick = t => { const k = Math.min(1, (t - t0) / 900); out.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick) }
       requestAnimationFrame(tick)
     } catch {
       out.textContent = '?'
