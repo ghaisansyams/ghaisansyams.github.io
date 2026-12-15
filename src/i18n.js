@@ -37,8 +37,8 @@ const ID = {
   'All': 'Semua',
   // experience descriptions
   '8 client projects handled: company sites, booking and ticketing, booth games, schools and a business system': '8 proyek klien ditangani: situs perusahaan, booking dan tiket, game booth, sekolah, dan sistem bisnis',
-  '5 live in production: Hololabs, Kelas Bermain, Krista Food Games, Spero.id and Skillage Laundry': '5 sudah live di produksi: Hololabs, Kelas Bermain, Krista Food Games, Spero.id, dan Skillage Laundry',
-  '3 in progress: Holomoc, MAHA Islamic School and Rahmadhatul Aisy Tahfidz School': '3 masih dikerjakan: Holomoc, MAHA Islamic School, dan Rahmadhatul Aisy Tahfidz School',
+  '6 live in production: Holomoc, Hololabs, Kelas Bermain, Krista Food Games, Spero.id and Skillage Laundry': '6 sudah live di produksi: Holomoc, Hololabs, Kelas Bermain, Krista Food Games, Spero.id, dan Skillage Laundry',
+  '2 in progress: MAHA Islamic School and Rahmadhatul Aisy Tahfidz School': '2 masih dikerjakan: MAHA Islamic School, dan Rahmadhatul Aisy Tahfidz School',
   'Core stack: Laravel, Next.js, React, TypeScript and PostgreSQL': 'Stack utama: Laravel, Next.js, React, TypeScript, dan PostgreSQL',
   'Started on 18 May 2026 and built 42 projects outside client work, all versioned on GitHub: 18 websites and web apps, and 24 3D experiences.': 'Mulai 18 Mei 2026 dan membangun 42 proyek di luar pekerjaan klien, semuanya tercatat di GitHub: 18 website dan aplikasi web, serta 24 pengalaman 3D.',
   '10 product apps, including KerjaanKita for project management, EventFlow ERP with encrypted QR tickets, ENDORSE, an influencer marketplace, and Puri Depok Mas, a real estate site with a mortgage simulator': '10 aplikasi produk, termasuk KerjaanKita untuk manajemen proyek, EventFlow ERP dengan tiket QR terenkripsi, ENDORSE, marketplace influencer, dan Puri Depok Mas, situs properti dengan simulasi KPR',
