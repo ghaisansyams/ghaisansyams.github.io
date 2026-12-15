@@ -180,7 +180,7 @@ export const coreSkills = [
   { name: 'TypeScript', tag: 'Language', note: 'Typed code across the frontend and the server' },
   { name: 'React', tag: 'Frontend', note: 'Component based interfaces and dashboards' },
   { name: 'Next.js', tag: 'Frontend', note: 'Full stack React apps with server rendering' },
-  { name: 'Vite', tag: 'Frontend', note: 'Instant dev server and lean production builds' },
+  { name: 'Laravel', tag: 'Backend', note: 'Full stack PHP framework for APIs, admin panels and Inertia apps' },
   { name: 'REST APIs', tag: 'Backend', note: 'Clean APIs secured with JWT and OAuth' },
   { name: 'PostgreSQL', tag: 'Data', note: 'Relational data, indexes and transactions' },
   { name: 'Go', tag: 'Backend', note: 'Learning it for small and fast backend services', learning: true },
@@ -189,8 +189,8 @@ export const coreSkills = [
 
 export const skills = [
   { group: 'Languages', items: ['JavaScript', 'PHP', 'SQL', 'Python', 'HTML', 'CSS'] },
-  { group: 'Frontend', items: ['Tailwind CSS', 'Inertia.js', 'Blade', 'Alpine.js', 'shadcn/ui', 'Framer Motion', 'GSAP', 'Zustand', 'TanStack Query', 'React Hook Form', 'Zod'] },
-  { group: 'Backend and APIs', items: ['Laravel', 'Laravel Sanctum', 'Laravel Reverb', 'Filament', 'Node.js', 'Prisma', 'Drizzle', 'NextAuth.js'] },
+  { group: 'Frontend', items: ['Vite', 'Tailwind CSS', 'Inertia.js', 'Blade', 'Alpine.js', 'shadcn/ui', 'Framer Motion', 'GSAP', 'Zustand', 'TanStack Query', 'React Hook Form', 'Zod'] },
+  { group: 'Backend and APIs', items: ['Laravel Sanctum', 'Laravel Reverb', 'Filament', 'Node.js', 'Prisma', 'Drizzle', 'NextAuth.js'] },
   { group: 'Databases and cloud', items: ['MySQL', 'SQLite', 'Supabase', 'Neon', 'Vercel', 'GitHub Actions', 'Git and GitHub'] },
   { group: 'Testing and quality', items: ['PHPUnit', 'Vitest', 'Playwright', 'ESLint', 'Prettier', 'Oxlint', 'bcrypt hashing'] },
   { group: 'AI and 3D', items: ['Claude API', 'Claude Code', 'Three.js', 'React Three Fiber', 'GLSL shaders', 'MediaPipe'] },
