@@ -120,7 +120,7 @@ export const rnd = [
 
 export const jobs = [
   {
-    org: 'PT Spero Mahakarya Nusantara', place: '8 months',
+    org: 'PT Spero Mahakarya Nusantara', logo: '/logos/spero.png', place: '8 months',
     roles: [
       {
         title: 'Full Stack Web Developer', meta: 'Contract · Sep 2026 to Dec 2026', now: true,
@@ -136,7 +136,7 @@ export const jobs = [
     ],
   },
   {
-    org: 'Ministry of Transportation, Republic of Indonesia', place: 'Indonesia, 5 months',
+    org: 'Ministry of Transportation, Republic of Indonesia', logo: '/logos/kemenhub.svg', place: 'Indonesia, 5 months',
     roles: [{
       title: 'Students as Pioneers of Road Traffic and Transportation Safety 2024', meta: 'May 2024 to Sep 2024',
       text: 'Developed MITA (Microbit Accident Avoider) for the Ministry\'s road safety program, a smart vehicle prototype that detects an obstacle ahead and steers itself clear, in response to 27,531 road deaths recorded in Indonesia in 2022.',
@@ -145,7 +145,7 @@ export const jobs = [
     }],
   },
   {
-    org: 'Ministry of Communication and Information Technology', place: 'Indonesia, 6 months',
+    org: 'Ministry of Communication and Digital Affairs, Republic of Indonesia', logo: '/logos/komdigi.svg', place: 'Indonesia, 6 months',
     roles: [{ title: 'Crew Member', meta: 'Jul 2021 to Dec 2021', text: 'The Ministry, in collaboration with Siberkreasi, ran the 2021 Digital Literacy Webinar with free online classes built on 4 pillars: Digital Skill, Digital Ethics, Digital Safety and Digital Culture. The program targets 50 million people in 514 districts and cities across 34 provinces by 2024, or 12,448,750 unique participants each year.', points: ['Set up cameras, microphones, lighting and audio and video mixing consoles, and tested every technical aspect before each webinar began', 'Hosted the Zoom room, admitted participants and selected who could put questions to the resource persons and key opinion leaders', 'Recorded the sessions and made transcripts of the resource persons and key opinion leaders'] }],
   },
 ]

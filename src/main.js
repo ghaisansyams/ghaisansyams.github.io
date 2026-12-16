@@ -162,7 +162,7 @@ $('#orgs').innerHTML = orgs.map(o => `
 const SHOWN = 3
 $('#timeline').insertAdjacentHTML('beforeend', jobs.map(j => `
 <div class="job reveal">
-  <div><h3>${esc(j.org)}</h3><p class="place">${esc(j.place)}</p></div>
+  <div>${j.logo ? `<span class="job-logo"><img src="${j.logo}" alt="" loading="lazy"></span>` : ''}<h3>${esc(j.org)}</h3><p class="place">${esc(j.place)}</p></div>
   <div>${j.roles.map(r => `<div class="role"><h4>${esc(r.title)}${r.now ? `<span class="now">${tr('Current')}</span>` : ''}</h4><p class="m">${esc(r.meta)}</p>${r.text ? `<p>${esc(r.text)}</p>` : ''}${r.points ? `<ul class="role-pts">${r.points.map((x, i) => `<li${i >= SHOWN ? ' class="extra"' : ''}>${esc(x)}</li>`).join('')}</ul>` : ''}${r.points?.length > SHOWN ? `<button type="button" class="pts-toggle" aria-expanded="false">${tr('Show all')} (${r.points.length})</button>` : ''}${r.more ? `<a class="more-link" href="${r.more.href}" target="_blank" rel="noopener">${esc(r.more.label)} ${arrow}</a>` : ''}${r.link ? `<a class="case-link" href="${r.link}">${tr('Read the MITA case study')} ${arrow}</a>` : ''}</div>`).join('')}</div>
 </div>`).join(''))
 

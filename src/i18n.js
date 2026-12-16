@@ -139,7 +139,7 @@ const ID = {
   'Deputy Treasurer of the Jakarta and Banten district, overseeing the finances of 2 regions.': 'Wakil Bendahara wilayah Jakarta dan Banten, mengawasi keuangan 2 wilayah.',
   'Ministry of Transportation, Republic of Indonesia': 'Kementerian Perhubungan Republik Indonesia', 'Indonesia': 'Indonesia', 'West Java': 'Jawa Barat', 'Jakarta and Banten': 'Jakarta dan Banten',
   'Students as Pioneers of Road Traffic and Transportation Safety 2024': 'Pelajar Pelopor Keselamatan Lalu Lintas dan Angkutan Jalan 2024',
-  'Ministry of Communication and Information Technology': 'Kementerian Komunikasi dan Informatika', 'Crew Member': 'Anggota Kru',
+  'Ministry of Communication and Digital Affairs, Republic of Indonesia': 'Kementerian Komunikasi dan Digital Republik Indonesia', 'Crew Member': 'Anggota Kru',
   // awards
   '2nd Place': 'Juara 2', 'Semifinalist': 'Semifinalis', 'Best Project': 'Proyek Terbaik', 'Winner': 'Pemenang', 'Gold Medal': 'Medali Emas', 'International': 'Internasional', 'National': 'Nasional', 'Regional': 'Regional',
   // games
