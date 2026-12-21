@@ -124,13 +124,28 @@ export const jobs = [
     roles: [
       {
         title: 'Full Stack Web Developer', meta: 'Contract · Sep 2026 to Dec 2026', now: true,
-        text: 'I build every client product myself: UI/UX, frontend, backend and database. Hosting through Cloudflare is handled by the senior team, who manage the company servers.',
-        points: ['8 client projects handled: company sites, booking and ticketing, booth games, schools and a business system', '6 live in production: Holomoc, Hololabs, Kelas Bermain, Krista Food Games, Spero.id and Skillage Laundry', '2 in progress: MAHA Islamic School and Rahmadhatul Aisy Tahfidz School', 'Core stack: Laravel, Next.js, React, TypeScript and PostgreSQL'],
+        text: 'Build and deploy client web products end to end, from database design and admin CMS to production. Delivered 6 live projects, with 2 more in progress, for corporate, event and school clients.',
+        points: [
+          'Kelas Bermain (kelasbermain.id): Built registration and ticketing for a children\'s learning program (ages 3 to 15): QR registration, payment proof, venue check in, certificate verification and an internal ERP. Processed 200+ children and over Rp85 million in website payments.',
+          'Krista Food Games: Built a touchscreen booth app for Sinar Mas APP (Foopak) at Krista InterFOOD 2026: 2 games, phone number registration with auto fill, 3 languages. Reached 163 registered visitors and 673 plays in 4 days, with 98% playing at least one game.',
+          'Skillage Laundry: Built a laundry management and finance system for a boarding school: weight based order tracking, automated monthly settlement with a 12 kg subsidy split to parents, cashbook, profit and loss reports. Serves 114 active users and has processed over Rp34 million in transactions since July 2026.',
+          'Hololabs (hololabs.id): Built the website and booking engine for an immersive AI venue: per show seat quotas, automatic rerouting to the next free show, transfer confirmation, admin panel.',
+          'Holomoc (holomoc.com): Rebuilt the company site for an immersive AI integrator, with a 27 product catalog and a CMS for every page.',
+          'Spero.id: Built a company profile with a full CMS: 19 editable section types, English and Indonesian, draft and publish, version history, Instagram sync.',
+          'In progress, MAHA Islamic School: Building a school website with online admissions, an admin CMS and an Instagram feed (in testing).',
+          'In progress, Rahmadhatul Aisy Tahfidz School: Building a foundation website with online admissions for 3 school levels (in testing).',
+          'Core stack: Laravel, Next.js, React, TypeScript, PostgreSQL',
+        ],
       },
       {
         title: 'Web Developer', meta: 'Internship · May 2026 to Aug 2026',
-        text: 'Started on 18 May 2026 and built 42 projects outside client work, all versioned on GitHub: 18 websites and web apps, and 24 3D experiences.',
-        points: ['10 product apps, including KerjaanKita for project management, EventFlow ERP with encrypted QR tickets, ENDORSE, an influencer marketplace, and Puri Depok Mas, a real estate site with a mortgage simulator', 'Manajemen Pesantren, a school ERP with 14 modules, 226 data models and 1,876 automated tests, plus Skill Village Wallet, a ledger based student wallet connected to a point of sale', 'Lexiband, a vocabulary trainer built on 148 entries with IELTS writing marking, and Doa Harian, a PWA with 101 prerendered pages', '24 3D games and interactive experiences with Three.js, React Three Fiber and WebGL, including Kota Nusantara, a city builder, Arkade Semesta with 8 games in one hub, and perangdunia, a war game across 8 maps', '6 of them are controlled by webcam hand or body tracking with MediaPipe, such as Basket Sakti, Raga Sakti and HANDFIELD'],
+        text: 'Built and maintained an internal project management tool used daily by the Spero team, and developed additional full stack and 3D web projects alongside.',
+        points: [
+          'KerjaanKita: Built a project management platform adopted by the Spero team for tracking client projects: workspaces, role based access, customizable workflows, drag and drop task boards, and Jira and AI document import. Used by 10 team members across 15 projects.',
+          'Developed full stack apps on Laravel and Next.js, including EventFlow ERP with encrypted QR tickets, ENDORSE (an influencer marketplace) and Puri Depok Mas (a real estate site with a mortgage simulator).',
+          'Built browser based 3D experiences with Three.js and React Three Fiber, including Kota Nusantara (a city builder) and Arkade Semesta (8 games in one hub), with 6 projects controlled by webcam hand and body tracking through MediaPipe.',
+          'Stack: Laravel, Next.js, React, TypeScript, Three.js, PostgreSQL',
+        ],
         more: { href: 'https://ghaisansyams.vercel.app', label: 'See these builds' },
       },
     ],
@@ -139,14 +154,28 @@ export const jobs = [
     org: 'Ministry of Transportation, Republic of Indonesia', logo: '/logos/kemenhub.svg', place: 'Indonesia, 5 months',
     roles: [{
       title: 'Students as Pioneers of Road Traffic and Transportation Safety 2024', meta: 'May 2024 to Sep 2024',
-      text: 'Developed MITA (Microbit Accident Avoider) for the Ministry\'s road safety program, a smart vehicle prototype that detects an obstacle ahead and steers itself clear, in response to 27,531 road deaths recorded in Indonesia in 2022.',
-      points: ['Engineered the sensing core: a BBC micro:bit V2 as the processor, paired with an HC SR04 ultrasonic sensor that measures the distance ahead', 'Programmed the avoidance logic in Microsoft MakeCode: the sensor reads every 100 ms, and at 15 cm the car reverses, spins right and continues on a clear path', 'Scientific paper ranked top 15 of 48 nationally, 1st in West Java and 2nd in Kota Depok, Pelajar Pelopor 2024', 'Assembled the vehicle on a Yahboom Tiny:bit chassis with 2 driven wheels, a rechargeable battery, a front LED, a power switch and a micro USB port for charging and code upload', 'Planned a 3 stage roadmap from this prototype to a single seat vehicle and then a 4 seat vehicle, aligned with 7 Sustainable Development Goals', 'Presented to government stakeholders, with mentoring from the AICI team at Universitas Indonesia'],
+      text: 'Developed MITA (Microbit Accident Avoider) for the Ministry\'s road safety program, a smart vehicle prototype that detects obstacles and steers itself clear, in response to 27,531 road deaths recorded in Indonesia in 2022.',
+      points: [
+        'Ranked top 15 of 48 nationally, 1st in West Java and 2nd in Kota Depok, in Pelajar Pelopor 2024 with the project\'s scientific paper',
+        'Engineered the sensing and control system: a BBC micro:bit V2 with an HC SR04 ultrasonic sensor that reads distance every 100 ms, programmed in Microsoft MakeCode so the car reverses, turns right and continues on a clear path at 15 cm',
+        'Assembled the vehicle on a Yahboom Tiny:bit chassis with 2 driven wheels and a rechargeable battery',
+        'Presented the prototype to government stakeholders, mentored by the AICI team at Universitas Indonesia, with a roadmap toward a single seat and a 4 seat vehicle',
+      ],
       link: '/mita.html',
     }],
   },
   {
-    org: 'Ministry of Communication and Digital Affairs, Republic of Indonesia', logo: '/logos/komdigi.svg', place: 'Indonesia, 6 months',
-    roles: [{ title: 'Crew Member', meta: 'Jul 2021 to Dec 2021', text: 'The Ministry, in collaboration with Siberkreasi, ran the 2021 Digital Literacy Webinar with free online classes built on 4 pillars: Digital Skill, Digital Ethics, Digital Safety and Digital Culture. The program targets 50 million people in 514 districts and cities across 34 provinces by 2024, or 12,448,750 unique participants each year.', points: ['Set up cameras, microphones, lighting and audio and video mixing consoles, and tested every technical aspect before each webinar began', 'Hosted the Zoom room, admitted participants and selected who could put questions to the resource persons and key opinion leaders', 'Recorded the sessions and made transcripts of the resource persons and key opinion leaders'] }],
+    org: 'Ministry of Communication and Information Technology, Republic of Indonesia', logo: '/logos/komdigi.svg', place: 'Indonesia, 6 months',
+    roles: [{
+      title: 'Crew Member', meta: 'Jul 2021 to Dec 2021',
+      text: 'Crew member for the Digital Literacy Webinar series, a national program by the Ministry of Communication and Information Technology with Siberkreasi, teaching digital skills, ethics, safety and culture to communities across Indonesia.',
+      points: [
+        'Supported 300+ live webinars (2 per day, Monday to Saturday) for the Sumatra region, each with approx. 50 to 300 participants',
+        'Set up and tested camera, microphone, lighting and audio and video mixing equipment before each session',
+        'Hosted sessions on Zoom: admitted participants and selected questions for the resource persons and Key Opinion Leaders',
+        'Recorded each session and produced transcripts of the speakers\' presentations',
+      ],
+    }],
   },
 ]
 
