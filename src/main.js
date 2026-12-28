@@ -27,6 +27,12 @@ wide.addEventListener('change', mount3D)
 const kemenhub = `<a href="/mita.html" class="mq-link" title="MITA, Microbit Accident Avoider" aria-label="MITA, Microbit Accident Avoider"><img src="/logos/kemenhub.svg" alt="${esc(tr('Ministry of Transportation, Republic of Indonesia'))}" class="lg-kemenhub" /></a>`
 const logos = kemenhub + projects.map(p => `<a href="/work.html#${slug(p.name)}" class="mq-link" title="${esc(p.name)}" aria-label="${esc(p.name)}"><img src="${p.logo}" alt="${esc(p.client)}" class="lg-${p.logo.split('/').pop().split('.')[0]}" /></a>`).join('')
 $('#marquee').innerHTML = logos + logos + logos + logos
+// start moving only once every logo has loaded, so the row never jumps or pops in late
+{
+  const track = $('#marquee')
+  const loaded = [...track.querySelectorAll('img')].map(i => i.decode ? i.decode().catch(() => {}) : Promise.resolve())
+  Promise.race([Promise.all(loaded), new Promise(r => setTimeout(r, 2500))]).then(() => track.classList.add('ready'))
+}
 
 // stats
 // every number is counted from the data, so adding a project or an R&D item updates it

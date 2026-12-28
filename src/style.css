@@ -90,10 +90,11 @@ h1,h2{font-weight:600;letter-spacing:-.035em;line-height:1}
 .marquee{position:relative;z-index:1;display:flex;align-items:center;border-block:1px solid var(--line);background:#fff;overflow:hidden}
 .mq-label{flex:none;padding:0 28px 0 max(24px,calc((100vw - 1240px)/2));font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:500;border-right:1px solid var(--line);align-self:stretch;display:flex;align-items:center;background:#fff;position:relative;z-index:1}
 .mq-view{flex:1;overflow:hidden;padding:22px 0;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.marquee-track{display:flex;align-items:center;gap:72px;width:max-content;animation:mq 40s linear infinite}
-.mq-link{display:flex;align-items:center;cursor:pointer;border-radius:8px}.marquee-track:hover{animation-play-state:paused}
+.marquee-track{display:flex;align-items:center;gap:72px;width:max-content;animation:mq 40s linear infinite;animation-play-state:paused;opacity:0;transition:opacity .5s;will-change:transform}
+.marquee-track.ready{opacity:1;animation-play-state:running}
+.mq-link{display:flex;align-items:center;cursor:pointer;border-radius:8px}@media (hover:hover){.marquee-track.ready:hover{animation-play-state:paused}}
 .marquee-track img{height:46px;width:auto;display:block;transition:transform .3s}
-.marquee-track img:hover{transform:scale(1.08)}
+@media (hover:hover){.marquee-track img:hover{transform:scale(1.08)}}
 .marquee-track .lg-holomoc{height:26px}.marquee-track .lg-spero{height:38px}.marquee-track .lg-tahra{height:56px}.marquee-track .lg-skillage{height:44px}.marquee-track .lg-hololabs{height:52px}.marquee-track .lg-kemenhub{height:58px}
 @keyframes mq{to{transform:translateX(-50%)}}
 .proj-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
@@ -340,7 +341,7 @@ a.stat-rd:hover::after{transform:translate(3px,-3px);color:#1a49c9}
 @media (max-width:1100px) and (min-width:901px){.skills{grid-template-columns:repeat(2,1fr)}.core{grid-template-columns:repeat(2,1fr)}}
 @media (prefers-reduced-motion:reduce){
  .skill li{opacity:1;transform:none}
- html{scroll-behavior:auto}.line>span{animation:none;transform:none}.marquee-track{animation:none}
+ html{scroll-behavior:auto}.line>span{animation:none;transform:none}.marquee-track{animation:none;opacity:1}
  .reveal{opacity:1;transform:none;transition:none}
 }
 
